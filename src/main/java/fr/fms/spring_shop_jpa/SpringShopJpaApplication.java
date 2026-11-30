@@ -26,5 +26,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
     public void run(String... args) {
         categoryRepository.save(new Category("Smartphone"));
         articleRepository.save(new Article("Galaxy S42", "Samsung", 1000));
+        articleRepository.save(new Article("iPhone 28, 5 Perfect Pro Max Super", "Apple", 999.99));
+
+        for (Article article : articleRepository.findByBrand("Samsung")) {
+            System.out.println(article);
+        }
     }
 }
