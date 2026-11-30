@@ -2,12 +2,17 @@ package fr.fms.spring_shop_jpa.entities;
 
 import jakarta.persistence.*;
 
+import java.util.Collection;
+
 @Entity
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String name;
+
+    @OneToMany(mappedBy = "category")
+    private Collection<Article> articles;
 
     public Category() {
 
