@@ -14,12 +14,12 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     Article findById(long id);
 
     @Query("SELECT A FROM Article A WHERE A.id=:x")
-    public Article getAnArticle(@Param("x") long key);
+    Article getAnArticle(@Param("x") long key);
 
     List<Article> findAll();
 
     @Query("SELECT A FROM Article A")
-    public List<Article> getAllArticle();
+    List<Article> getAllArticle();
 
     List<Article> findByBrand(String brand);
 
@@ -34,7 +34,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     @Transactional
     @Modifying
     @Query("UPDATE Article A SET A.name=:name, A.brand=:brand, A.description=:description, A.price=:price, A.category=:category WHERE A.id=:id")
-    public void updateArticleById(@Param("id") long id,
+    void updateArticleById(@Param("id") long id,
                                   @Param("name") String name,
                                   @Param("brand") String brand,
                                   @Param("description") String description,
