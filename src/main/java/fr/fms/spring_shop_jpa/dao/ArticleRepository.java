@@ -13,6 +13,11 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     @Query("SELECT A FROM Article A WHERE A.id=:x")
     public Article getAnArticle(@Param("x") long key);
 
+    List<Article> findAll();
+
+    @Query("SELECT A FROM Article A")
+    public List<Article> getAllArticle();
+
     List<Article> findByBrand(String brand);
 
     List<Article> findByBrandContains(String brand);
