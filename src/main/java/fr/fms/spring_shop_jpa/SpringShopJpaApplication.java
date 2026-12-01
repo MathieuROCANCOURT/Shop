@@ -2,11 +2,14 @@ package fr.fms.spring_shop_jpa;
 
 import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.dao.CategoryRepository;
-import fr.fms.spring_shop_jpa.entities.Article;
-import fr.fms.spring_shop_jpa.entities.Category;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
 
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
@@ -23,7 +26,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
     }
 
     private void displayMenu() {
-        Map<Integer, String> menu = new HashMap<Integer, String>() {
+        Map<Integer, String> menu = new HashMap<>() {
             {
                 put(1, "Afficher tous les articles sans pagination");
                 put(2, "Afficher tous les articles avec pagination");
@@ -50,20 +53,49 @@ public class SpringShopJpaApplication implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) {
-        Category smartphone = categoryRepository.save(new Category("Smartphone"));
-        Category tablet = categoryRepository.save(new Category("Tablette"));
-        Category pc = categoryRepository.save(new Category("PC"));
+    public void run(String @NonNull ... args) {
+        System.out.println("Bienvenue dans notre application de gestion d'articles !!!");
 
-        articleRepository.save(new Article("Galaxy S42", "Samsung", 1000, smartphone));
-        articleRepository.save(new Article("iPhone 28, 5 Perfect Pro Max Super", "Apple", 2000, smartphone));
-        articleRepository.save(new Article("SpaceTab", "Samsung", 100, tablet));
-        articleRepository.save(new Article("ePad", "Apple", 99.99, tablet));
-        articleRepository.save(new Article("R510", "Asus", 2000, pc));
-        articleRepository.save(new Article("F2200X", "MSI", 1000, pc));
+        int choose;
+        do {
+            displayMenu();
+            Scanner scannerUser = new Scanner(System.in);
+            System.out.print("Faites votre choix en tapant le nombre correspondant:");
 
-        for (Article article : articleRepository.findByCategory_name(smartphone.getName())) {
-            System.out.println(article);
-        }
+            choose = scannerUser.nextInt();
+
+            switch (choose) {
+                case 1:
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    break;
+                case 4:
+                    break;
+                case 5:
+                    break;
+                case 6:
+                    break;
+                case 7:
+                    break;
+                case 8:
+                    break;
+                case 9:
+                    break;
+                case 10:
+                    break;
+                case 11:
+                    break;
+                case 12:
+                    System.out.println("En revoir !!! 👋");
+                    break;
+                default:
+                    System.out.println("Votre saisie n'est pas bonne. ☹️");
+
+            }
+        } while (choose != 12);
+
+        System.exit(0);
     }
 }
