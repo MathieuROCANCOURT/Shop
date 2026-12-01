@@ -2,6 +2,8 @@ package fr.fms.spring_shop_jpa.entities;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class Article {
     @Id
@@ -22,8 +24,21 @@ public class Article {
         this.name = name;
         this.brand = brand;
         this.description = description;
-        this.price = price;
+        this.setPrice(price);
         this.category = category;
+    }
+
+    public static void displayList(List<Article> listArticle) {
+        System.out.format("%-11.11s|%-20.20s|%-15.15s|%-30.30s|%-11.11s|%-16.16s%n", "IDENTIFIANT", "NOM", "MARQUE", "DESCRIPTION", "PRIX", "CATÉGORIE");
+        for (Article article : listArticle) {
+            System.out.format("%-11d|%-20.20s|%-15.15s|%-30.30s|%-10.02f€|%-16.16s%n",
+                    article.getId(),
+                    article.getName(),
+                    article.getBrand(),
+                    article.getDescription(),
+                    article.getPrice(),
+                    article.getCategory().getName());
+        }
     }
 
     public long getId() {
@@ -34,36 +49,36 @@ public class Article {
         return name;
     }
 
-    public String getBrand() {
-        return brand;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public Category getCategory() {
-        return category;
-    }
-
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getBrand() {
+        return brand;
     }
 
     public void setBrand(String brand) {
         this.brand = brand;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
     public void setDescription(String description) {
         this.description = description;
     }
 
+    public double getPrice() {
+        return price;
+    }
+
     public void setPrice(double price) {
-        this.price = price;
+        this.price = Double.parseDouble(String.format("%.02f", price));
+    }
+
+    public Category getCategory() {
+        return category;
     }
 
     public void setCategory(Category category) {
