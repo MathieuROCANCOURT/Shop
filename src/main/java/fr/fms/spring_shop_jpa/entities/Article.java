@@ -67,6 +67,6 @@ public class Article {
 
     @Override
     public String toString() {
-        return "Article " + "n°" + id + ", " + name + '\'' + ", marque='" + brand + ", Description: " + description + '\'' + ", prix=" + price + '€';
+        return "Article " + "n°" + id + ", " + name + '\'' + ", marque:" + brand + ", Description: " + description + ", prix:" + price + '€';
     }
 }
