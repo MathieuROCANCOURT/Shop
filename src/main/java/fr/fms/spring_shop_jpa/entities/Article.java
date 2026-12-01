@@ -9,6 +9,7 @@ public class Article {
     private long id;
     private String name;
     private String brand;
+    private String description;
     private double price;
 
     @ManyToOne
@@ -17,27 +18,36 @@ public class Article {
     public Article() {
     }
 
-    public Article(String name, String brand, double price, Category category) {
+    public Article(String name, String brand, String description, double price, Category category) {
         this.name = name;
         this.brand = brand;
+        this.description = description;
         this.price = price;
         this.category = category;
     }
 
-    public long id() {
+    public long getId() {
         return id;
     }
 
-    public String name() {
+    public String getName() {
         return name;
     }
 
-    public String brand() {
+    public String getBrand() {
         return brand;
     }
 
-    public double price() {
+    public String getDescription() {
+        return description;
+    }
+
+    public double getPrice() {
         return price;
+    }
+
+    public Category getCategory() {
+        return category;
     }
 
     public Article setName(String name) {
