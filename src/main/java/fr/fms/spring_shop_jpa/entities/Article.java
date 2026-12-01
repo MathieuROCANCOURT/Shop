@@ -57,12 +57,18 @@ public class Article {
 
     public Article setBrand(String brand) {
         this.brand = brand;
-        return this;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public Article setPrice(double price) {
         this.price = price;
-        return this;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     @Override
