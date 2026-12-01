@@ -36,6 +36,6 @@ public class Category {
 
     @Override
     public String toString() {
-        return "{Category " + "n°" + id + ": " + name + '\'' + '}';
+        return "Category " + "n°" + id + ": " + name;
     }
 }
