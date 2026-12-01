@@ -63,6 +63,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
             switch (choose) {
                 case 1:
+                    Article.displayList(this.articleRepository.getAllArticle());
                     break;
                 case 2:
                     break;
