@@ -50,12 +50,11 @@ public class Article {
         return category;
     }
 
-    public Article setName(String name) {
+    public void setName(String name) {
         this.name = name;
-        return this;
     }
 
-    public Article setBrand(String brand) {
+    public void setBrand(String brand) {
         this.brand = brand;
     }
 
@@ -63,7 +62,7 @@ public class Article {
         this.description = description;
     }
 
-    public Article setPrice(double price) {
+    public void setPrice(double price) {
         this.price = price;
     }
 
