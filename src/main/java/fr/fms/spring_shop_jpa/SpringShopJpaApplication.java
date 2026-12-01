@@ -26,22 +26,19 @@ public class SpringShopJpaApplication implements CommandLineRunner {
     }
 
     private void displayMenu() {
-        Map<Integer, String> menu = new HashMap<>() {
-            {
-                put(1, "Afficher tous les articles sans pagination");
-                put(2, "Afficher tous les articles avec pagination");
-                put(3, "Ajouter un article");
-                put(4, "Afficher un article");
-                put(5, "Supprimer un article");
-                put(6, "Modifier un article");
-                put(7, "Ajouter une catégorie");
-                put(8, "Afficher une catégorie");
-                put(9, "Supprimer une catégorie");
-                put(10, "Mettre à jour une catégorie");
-                put(11, "Afficher tous les articles d'une catégorie");
-                put(12, "Sortir du programme");
-            }
-        };
+        Map<Integer, String> menu = new HashMap<>() {};
+        menu.put(1, "Afficher tous les articles sans pagination");
+        menu.put(2, "Afficher tous les articles avec pagination");
+        menu.put(3, "Ajouter un article");
+        menu.put(4, "Afficher un article");
+        menu.put(5, "Supprimer un article");
+        menu.put(6, "Modifier un article");
+        menu.put(7, "Ajouter une catégorie");
+        menu.put(8, "Afficher une catégorie");
+        menu.put(9, "Supprimer une catégorie");
+        menu.put(10, "Mettre à jour une catégorie");
+        menu.put(11, "Afficher tous les articles d'une catégorie");
+        menu.put(12, "Sortir du programme");
 
         for (Map.Entry<Integer, String> entry : menu.entrySet()) {
             int key = entry.getKey();
