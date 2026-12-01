@@ -27,4 +27,6 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> findByBrandAndPrice(String brand, double price);
 
     List<Article> findByCategory_name(String name);
+
+    void deleteById(long id);
 }
