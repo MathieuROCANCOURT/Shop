@@ -28,5 +28,15 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     List<Article> findByCategory_name(String name);
 
+    @Transactional
+    @Modifying
+    @Query("UPDATE Article A SET A.name=:name, A.brand=:brand, A.description=:description, A.price=:price, A.category=:category WHERE A.id=:id")
+    public void updateArticleById(@Param("id") long id,
+                                  @Param("name") String name,
+                                  @Param("brand") String brand,
+                                  @Param("description") String description,
+                                  @Param("price") double price,
+                                  @Param("category") Category category);
+
     void deleteById(long id);
 }
