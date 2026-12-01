@@ -9,4 +9,6 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     Category getCategoryByName(String name);
 
     List<Category> findByOrderByName();
+
+    List<Category> findByOrderByNameDesc();
 }
