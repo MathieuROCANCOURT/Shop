@@ -134,6 +134,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         Scanner scannerUser = new Scanner(System.in);
 
         long idArticle;
+        long categoryId;
         double price;
         int choose;
         String name;
@@ -238,12 +239,18 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     break;
                 case 9:
                     System.out.print("Quelle est l'id du catégorie que vous souhaitez supprimer ?");
-                    long categoryId = scannerUser.nextLong();
+                    categoryId = scannerUser.nextLong();
                     categoryRepository.deleteCategoryById(categoryId);
                     categoryRepository.deleteById(categoryId);
                     scannerUser.nextLine();
                     break;
                 case 10:
+                    System.out.print("Quelle est l'id du catégorie que vous souhaitez changer ?");
+                    categoryId = scannerUser.nextLong();
+                    System.out.println(categoryRepository.getCategoryById(categoryId));
+                    scannerUser.nextLine();
+                    System.out.print("Quelle sera le nouveau nom de la catégorie ?");
+                    categoryRepository.updateCategoryById(categoryId, scannerUser.nextLine());
                     break;
                 case 11:
                     break;
