@@ -237,6 +237,11 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     System.out.println(categoryRepository.getCategoryByName(scannerUser.nextLine()));
                     break;
                 case 9:
+                    System.out.print("Quelle est l'id du catégorie que vous souhaitez supprimer ?");
+                    long categoryId = scannerUser.nextLong();
+                    categoryRepository.deleteCategoryById(categoryId);
+                    categoryRepository.deleteById(categoryId);
+                    scannerUser.nextLine();
                     break;
                 case 10:
                     break;
