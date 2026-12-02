@@ -229,6 +229,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     }
                     break;
                 case 7:
+                    System.out.print("Quelle est le nom du nouveau catégorie ?");
+                    categoryRepository.save(new Category(scannerUser.nextLine()));
                     break;
                 case 8:
                     break;
