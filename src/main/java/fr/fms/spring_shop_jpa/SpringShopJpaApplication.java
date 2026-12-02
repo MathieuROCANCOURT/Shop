@@ -134,7 +134,12 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         Scanner scannerUser = new Scanner(System.in);
 
         long idArticle;
+        double price;
         int choose;
+        String name;
+        String brand;
+        String description;
+        String categoryName;
         do {
             displayMenu();
             System.out.print("Faites votre choix en tapant le nombre correspondant:");
@@ -152,16 +157,16 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     break;
                 case 3:
                     System.out.print("Quelle est le nom de l'article ?");
-                    String name = scannerUser.nextLine();
+                    name = scannerUser.nextLine();
                     System.out.print("Quelle est la marque de l'article ?");
-                    String brand = scannerUser.nextLine();
+                    brand = scannerUser.nextLine();
                     System.out.print("Quelle est la description de l'article ?");
-                    String description = scannerUser.nextLine();
+                    description = scannerUser.nextLine();
                     System.out.print("Quelle est le prix de l'article ?");
-                    double price = scannerUser.nextDouble();
+                    price = scannerUser.nextDouble();
                     scannerUser.nextLine();
                     System.out.print("Quelle est la catégorie de l'article ?");
-                    String categoryName = scannerUser.nextLine();
+                    categoryName = scannerUser.nextLine();
 
                     if (categoryRepository.getCategoryByName(categoryName) == null) {
                         Category category = new Category(categoryName);
@@ -188,6 +193,40 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     articleRepository.deleteById(idArticle);
                     break;
                 case 6:
+                    System.out.print("Veuillez saisir l'id de l'article que vous voulez modifier: ");
+                    idArticle = scannerUser.nextInt();
+                    scannerUser.nextLine();
+
+                    Article article = articleRepository.getAnArticle(idArticle);
+
+                    if (article == null) {
+                        System.err.println("L'id que vous avez saisie n'est pas présent dans la base de donnée.");
+                    } else {
+                        System.out.println(article);
+                        System.out.print("Quelle est le nouveau nom de l'article ?");
+                        name = scannerUser.nextLine();
+                        System.out.print("Quelle est la nouvelle marque de l'article ?");
+                        brand = scannerUser.nextLine();
+                        System.out.print("Quelle est la nouvelle description de l'article ?");
+                        description = scannerUser.nextLine();
+                        System.out.print("Quelle est le nouveau prix de l'article ?");
+                        price = scannerUser.nextDouble();
+                        scannerUser.nextLine();
+                        System.out.print("Quelle est la nouvelle catégorie de l'article ?");
+                        categoryName = scannerUser.nextLine();
+
+                        if (categoryRepository.getCategoryByName(categoryName) == null) {
+                            Category category = new Category(categoryName);
+                            categoryRepository.save(category);
+                        }
+                        articleRepository.updateArticleById(
+                                idArticle,
+                                name,
+                                brand,
+                                description,
+                                price,
+                                categoryRepository.getCategoryByName(categoryName));
+                    }
                     break;
                 case 7:
                     break;
