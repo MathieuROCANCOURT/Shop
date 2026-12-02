@@ -63,6 +63,24 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         System.out.println();
     }
 
+    private List<Integer> displayPage(int actualPage, int pageSize) {
+        List<Integer> choosePage = new ArrayList<Integer>();
+        int totalPage = this.articleRepository.countAllBy() / pageSize + 1;
+
+        System.out.print("  PREV [");
+        for (int index = 0; index < totalPage; index++) {
+            choosePage.add(index);
+            if (actualPage == index) {
+                System.out.print(" {" + index + "}");
+            } else {
+                System.out.print("  " + index);
+            }
+        }
+        System.out.println(" ] NEXT");
+
+        return choosePage;
+    }
+
     @Override
     public void run(String @NonNull ... args) {
         System.out.println("Bienvenue dans notre application de gestion d'articles !!!");
