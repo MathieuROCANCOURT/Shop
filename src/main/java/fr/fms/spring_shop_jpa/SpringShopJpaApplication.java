@@ -86,6 +86,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         int pageSize = 5;
         String inputUser = "";
 
+        this.paginationMenu();
+
         while (!inputUser.equalsIgnoreCase("EXIT")) {
             if (inputUser.equalsIgnoreCase("MENU")) {
                 this.paginationMenu();
