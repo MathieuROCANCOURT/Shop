@@ -3,6 +3,7 @@ package fr.fms.spring_shop_jpa;
 import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.dao.CategoryRepository;
 import fr.fms.spring_shop_jpa.entities.Article;
+import fr.fms.spring_shop_jpa.entities.Category;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -138,6 +139,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
             System.out.print("Faites votre choix en tapant le nombre correspondant:");
 
             choose = scannerUser.nextInt();
+            scannerUser.nextLine();
 
             switch (choose) {
                 case 1:
@@ -148,6 +150,29 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     paginationDisplay(scannerUser);
                     break;
                 case 3:
+                    System.out.print("Quelle est le nom de l'article ?");
+                    String name = scannerUser.nextLine();
+                    System.out.print("Quelle est la marque de l'article ?");
+                    String brand = scannerUser.nextLine();
+                    System.out.print("Quelle est la description de l'article ?");
+                    String description = scannerUser.nextLine();
+                    System.out.print("Quelle est le prix de l'article ?");
+                    double price = scannerUser.nextDouble();
+                    scannerUser.nextLine();
+                    System.out.print("Quelle est la catégorie de l'article ?");
+                    String categoryName = scannerUser.nextLine();
+
+                    if (categoryRepository.getCategoryByName(categoryName) == null) {
+                        Category category = new Category(categoryName);
+                        categoryRepository.save(category);
+                    }
+                    articleRepository.save(
+                            new Article(
+                                    name,
+                                    brand,
+                                    description,
+                                    price,
+                                    categoryRepository.getCategoryByName(categoryName)));
                     break;
                 case 4:
                     break;
