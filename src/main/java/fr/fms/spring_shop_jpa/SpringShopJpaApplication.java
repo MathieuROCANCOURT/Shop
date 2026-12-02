@@ -233,6 +233,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     categoryRepository.save(new Category(scannerUser.nextLine()));
                     break;
                 case 8:
+                    System.out.print("Quelle est le nom du catégorie que vous cherchez ?");
+                    System.out.println(categoryRepository.getCategoryByName(scannerUser.nextLine()));
                     break;
                 case 9:
                     break;
