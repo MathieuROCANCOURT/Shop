@@ -18,6 +18,8 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     List<Article> findAll();
 
+    Page<Article> findAll(@NonNull Pageable pageable);
+
     @Query("SELECT A FROM Article A")
     List<Article> getAllArticle();
 
