@@ -65,10 +65,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
     private List<Integer> displayPage(int actualPage, int pageSize) {
         List<Integer> choosePage = new ArrayList<Integer>();
-        int totalPage = this.articleRepository.countAllBy() / pageSize + 1;
+        int totalPage = (this.articleRepository.countAllBy() - 1) / pageSize;
 
         System.out.print("  PREV [");
-        for (int index = 0; index < totalPage; index++) {
+        for (int index = 0; index <= totalPage; index++) {
             choosePage.add(index);
             if (actualPage == index) {
                 System.out.print(" {" + index + "}");
@@ -106,15 +106,18 @@ public class SpringShopJpaApplication implements CommandLineRunner {
     }
 
     private int[] actionAfterInputUser(String inputUser, int nbPage, int pageSize) {
-        if (inputUser.equalsIgnoreCase("NEXT") && nbPage < (int) articleRepository.countAllBy() / pageSize) {
+        if (inputUser.equalsIgnoreCase("NEXT") && nbPage < (articleRepository.countAllBy() - 1) / pageSize) {
             nbPage++;
-        } else if (inputUser.equalsIgnoreCase("PREC") && nbPage != 0) {
+        } else if (inputUser.equalsIgnoreCase("PREV") && nbPage != 0) {
             nbPage--;
         } else if (inputUser.toUpperCase().startsWith("PAGE")) {
             if (inputUser.split(" ").length == 2) {
-                pageSize = Integer.parseInt(Arrays.stream(inputUser.split(" ")).toArray()[1].toString());
-                if (pageSize * (nbPage - 1) >= articleRepository.countAllBy()) {
-                    nbPage = articleRepository.countAllBy() / pageSize;
+                int numberUser = Integer.parseInt(Arrays.stream(inputUser.split(" ")).toArray()[1].toString());
+                if (numberUser > 0) {
+                    pageSize = numberUser;
+                    if (pageSize * nbPage >= articleRepository.countAllBy() - 1) {
+                        nbPage = (articleRepository.countAllBy() - 1) / pageSize;
+                    }
                 }
             } else {
                 System.err.println("Erreur saisie utilisateur.");
