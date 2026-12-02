@@ -81,16 +81,55 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         return choosePage;
     }
 
-    @Override
-    public void run(String ... args) {
-        System.out.println("Bienvenue dans notre application de gestion d'articles !!!");
-
-        int choose;
+    private void paginationDisplay(Scanner scanner) {
         int nbPage = 0;
         int pageSize = 5;
+        String inputUser = "";
+
+        while (!inputUser.equalsIgnoreCase("EXIT")) {
+            if (inputUser.equalsIgnoreCase("MENU")) {
+                this.paginationMenu();
+            } else {
+                Article.displayList(this.articleRepository.findAll(PageRequest.of(nbPage, pageSize)).getContent());
+                this.displayPage(nbPage, pageSize);
+            }
+
+            System.out.print("Tapez MENU pour Afficher le menu de pagination.");
+            inputUser = scanner.nextLine();
+
+            int[] afterCommand = actionAfterInputUser(inputUser, nbPage, pageSize);
+            nbPage = afterCommand[0];
+            pageSize = afterCommand[1];
+        }
+    }
+
+    private int[] actionAfterInputUser(String inputUser, int nbPage, int pageSize) {
+        if (inputUser.equalsIgnoreCase("NEXT") && nbPage < (int) articleRepository.countAllBy() / pageSize) {
+            nbPage++;
+        } else if (inputUser.equalsIgnoreCase("PREC") && nbPage != 0) {
+            nbPage--;
+        } else if (inputUser.toUpperCase().startsWith("PAGE")) {
+            if (inputUser.split(" ").length == 2) {
+                pageSize = Integer.parseInt(Arrays.stream(inputUser.split(" ")).toArray()[1].toString());
+                if (pageSize * (nbPage - 1) >= articleRepository.countAllBy()) {
+                    nbPage = articleRepository.countAllBy() / pageSize;
+                }
+            } else {
+                System.err.println("Erreur saisie utilisateur.");
+            }
+        }
+
+        return new int[]{nbPage, pageSize};
+    }
+
+    @Override
+    public void run(String... args) {
+        System.out.println("Bienvenue dans notre application de gestion d'articles !!!");
+        Scanner scannerUser = new Scanner(System.in);
+
+        int choose;
         do {
             displayMenu();
-            Scanner scannerUser = new Scanner(System.in);
             System.out.print("Faites votre choix en tapant le nombre correspondant:");
 
             choose = scannerUser.nextInt();
@@ -100,9 +139,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     Article.displayList(this.articleRepository.getAllArticle());
                     break;
                 case 2:
-                    this.paginationMenu();
-                    Article.displayList(this.articleRepository.findAll(PageRequest.of(nbPage, pageSize)).getContent());
-                    this.displayPage(nbPage, pageSize);
+                    paginationDisplay(scannerUser);
                     break;
                 case 3:
                     break;
