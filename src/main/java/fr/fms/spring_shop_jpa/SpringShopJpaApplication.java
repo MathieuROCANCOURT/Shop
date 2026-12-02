@@ -253,6 +253,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     categoryRepository.updateCategoryById(categoryId, scannerUser.nextLine());
                     break;
                 case 11:
+                    System.out.println("Quelle catégorie chercher-vous ?");
+                    for (Article art: articleRepository.findByCategory_name(scannerUser.nextLine())) {
+                        System.out.println(art);
+                    }
                     break;
                 case 12:
                     System.out.println("En revoir !!! 👋");
