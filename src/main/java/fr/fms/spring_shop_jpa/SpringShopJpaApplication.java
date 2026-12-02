@@ -2,14 +2,13 @@ package fr.fms.spring_shop_jpa;
 
 import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.dao.CategoryRepository;
-import org.jspecify.annotations.NonNull;
+import fr.fms.spring_shop_jpa.entities.Article;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.domain.PageRequest;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
@@ -26,7 +25,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
     }
 
     private void displayMenu() {
-        Map<Integer, String> menu = new HashMap<>() {};
+        Map<Integer, String> menu = new HashMap<>() {
+        };
         menu.put(1, "Afficher tous les articles sans pagination");
         menu.put(2, "Afficher tous les articles avec pagination");
         menu.put(3, "Ajouter un article");
@@ -82,10 +82,12 @@ public class SpringShopJpaApplication implements CommandLineRunner {
     }
 
     @Override
-    public void run(String @NonNull ... args) {
+    public void run(String ... args) {
         System.out.println("Bienvenue dans notre application de gestion d'articles !!!");
 
         int choose;
+        int nbPage = 0;
+        int pageSize = 5;
         do {
             displayMenu();
             Scanner scannerUser = new Scanner(System.in);
@@ -98,6 +100,9 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     Article.displayList(this.articleRepository.getAllArticle());
                     break;
                 case 2:
+                    this.paginationMenu();
+                    Article.displayList(this.articleRepository.findAll(PageRequest.of(nbPage, pageSize)).getContent());
+                    this.displayPage(nbPage, pageSize);
                     break;
                 case 3:
                     break;
