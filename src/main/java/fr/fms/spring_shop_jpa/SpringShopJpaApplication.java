@@ -139,6 +139,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     Article.displayList(this.articleRepository.getAllArticle());
                     break;
                 case 2:
+                    scannerUser.nextLine();
                     paginationDisplay(scannerUser);
                     break;
                 case 3:
