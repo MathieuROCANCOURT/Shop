@@ -18,6 +18,12 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
 
     @Transactional
     @Modifying
+    @Query("UPDATE Category C SET C.name=:name WHERE C.id=:id")
+    void updateCategoryById(@Param("id") Long id,
+                            @Param("name") String name);
+
+    @Transactional
+    @Modifying
     @Query("DELETE FROM Article A WHERE A.category.id = :id")
     void deleteCategoryById(@Param("id") Long id);
 }
