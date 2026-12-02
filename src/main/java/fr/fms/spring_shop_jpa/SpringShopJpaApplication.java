@@ -175,6 +175,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                                     categoryRepository.getCategoryByName(categoryName)));
                     break;
                 case 4:
+                    System.out.print("Veuillez saisir l'id de l'article: ");
+                    long idArticle = scannerUser.nextInt();
+                    scannerUser.nextLine();
+                    System.out.println(articleRepository.getAnArticle(idArticle));
                     break;
                 case 5:
                     break;
