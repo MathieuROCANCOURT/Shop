@@ -26,6 +26,8 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     @Query("SELECT A FROM Article A")
     List<Article> getAllArticle();
 
+    int countAllBy();
+
     List<Article> findByBrand(String brand);
 
     List<Article> findByBrandContains(String brand);
