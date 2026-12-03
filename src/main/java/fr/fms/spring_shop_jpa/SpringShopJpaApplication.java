@@ -4,6 +4,7 @@ import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.dao.CategoryRepository;
 import fr.fms.spring_shop_jpa.entities.Article;
 import fr.fms.spring_shop_jpa.entities.Category;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -64,22 +65,18 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         System.out.println();
     }
 
-    private List<Integer> displayPage(int actualPage, int pageSize) {
-        List<Integer> choosePage = new ArrayList<Integer>();
+    private void displayPage(int actualPage, int pageSize) {
         int totalPage = (this.articleRepository.countAllBy() - 1) / pageSize;
 
         System.out.print("  PREV [");
         for (int index = 0; index <= totalPage; index++) {
-            choosePage.add(index);
             if (actualPage == index) {
                 System.out.print(" {" + index + "}");
             } else {
                 System.out.print("  " + index);
             }
         }
-        System.out.println(" ] NEXT");
-
-        return choosePage;
+        System.out.print(" ] NEXT\n");
     }
 
     private void paginationDisplay(Scanner scanner) {
@@ -129,8 +126,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) {
-        System.out.println("Bienvenue dans notre application de gestion d'articles !!!");
+    public void run(String @NonNull ... args) {
+        System.out.print("Bienvenue dans notre application de gestion d'articles !!!\n");
         Scanner scannerUser = new Scanner(System.in);
 
         Article article;
