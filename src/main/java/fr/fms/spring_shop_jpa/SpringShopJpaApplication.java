@@ -163,7 +163,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                         Category category = new Category(categoryName);
                         categoryRepository.save(category);
                     }
-                    article.setCategory(categoryRepository.getCategoryById(article.getId()));
+                    article.setCategory(categoryRepository.getCategoryByName(categoryName));
                     articleRepository.save(article);
                     break;
                 }
