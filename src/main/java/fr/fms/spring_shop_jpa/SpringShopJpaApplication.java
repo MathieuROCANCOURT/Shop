@@ -130,10 +130,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         System.out.print("Bienvenue dans notre application de gestion d'articles !!!\n");
         Scanner scannerUser = new Scanner(System.in);
 
-        Article article;
-        long categoryId;
         int choose;
-        String categoryName;
         do {
             displayMenu();
             System.out.print("Faites votre choix en tapant le nombre correspondant:");
@@ -148,8 +145,8 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                 case 2:
                     paginationDisplay(scannerUser);
                     break;
-                case 3:
-                    article = new Article();
+                case 3: {
+                    Article article = new Article();
                     System.out.print("Quelle est le nom de l'article ?");
                     article.setName(scannerUser.nextLine());
                     System.out.print("Quelle est la marque de l'article ?");
@@ -160,7 +157,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     article.setPrice(scannerUser.nextDouble());
                     scannerUser.nextLine();
                     System.out.print("Quelle est la catégorie de l'article ?");
-                    categoryName = scannerUser.nextLine();
+                    String categoryName = scannerUser.nextLine();
 
                     if (categoryRepository.getCategoryByName(categoryName) == null) {
                         Category category = new Category(categoryName);
@@ -169,6 +166,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     article.setCategory(categoryRepository.getCategoryById(article.getId()));
                     articleRepository.save(article);
                     break;
+                }
                 case 4:
                     System.out.print("Veuillez saisir l'id de l'article: ");
                     System.out.print(articleRepository.getAnArticle(scannerUser.nextInt()) + "\n");
@@ -179,10 +177,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     articleRepository.deleteById(scannerUser.nextInt());
                     scannerUser.nextLine();
                     break;
-                case 6:
+                case 6: {
                     System.out.print("Veuillez saisir l'id de l'article que vous voulez modifier: ");
 
-                    article = articleRepository.getAnArticle(scannerUser.nextInt());
+                    Article article = articleRepository.getAnArticle(scannerUser.nextInt());
                     scannerUser.nextLine();
 
                     if (article == null) {
@@ -200,7 +198,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     article.setPrice(scannerUser.nextDouble());
                     scannerUser.nextLine();
                     System.out.print("Quelle est la nouvelle catégorie de l'article ?");
-                    categoryName = scannerUser.nextLine();
+                    String categoryName = scannerUser.nextLine();
 
                     if (categoryRepository.getCategoryByName(categoryName) == null) {
                         Category category = new Category(categoryName);
@@ -215,6 +213,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                             article.getPrice(),
                             article.getCategory());
                     break;
+                }
                 case 7:
                     System.out.print("Quelle est le nom du nouveau catégorie ?");
                     categoryRepository.save(new Category(scannerUser.nextLine()));
@@ -223,27 +222,30 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                     System.out.print("Quelle est le nom du catégorie que vous cherchez ?");
                     System.out.print(categoryRepository.getCategoryByName(scannerUser.nextLine()) + "\n");
                     break;
-                case 9:
+                case 9: {
                     System.out.print("Quelle est l'id du catégorie que vous souhaitez supprimer ?");
-                    categoryId = scannerUser.nextLong();
+                    long categoryId = scannerUser.nextLong();
                     categoryRepository.deleteCategoryById(categoryId);
                     categoryRepository.deleteById(categoryId);
                     scannerUser.nextLine();
                     break;
-                case 10:
+                }
+                case 10: {
                     System.out.print("Quelle est l'id du catégorie que vous souhaitez changer ?");
-                    categoryId = scannerUser.nextLong();
+                    long categoryId = scannerUser.nextLong();
                     System.out.print(categoryRepository.getCategoryById(categoryId) + "\n");
                     scannerUser.nextLine();
                     System.out.print("Quelle sera le nouveau nom de la catégorie ?");
                     categoryRepository.updateCategoryById(categoryId, scannerUser.nextLine());
                     break;
-                case 11:
+                }
+                case 11: {
                     System.out.println("Quelle catégorie chercher-vous ?");
-                    for (Article art : articleRepository.findByCategory_name(scannerUser.nextLine())) {
-                        System.out.println(art);
+                    for (Article article : articleRepository.findByCategory_name(scannerUser.nextLine())) {
+                        System.out.println(article);
                     }
                     break;
+                }
                 case 12:
                     System.out.print("En revoir !!! 👋\n");
                     break;
